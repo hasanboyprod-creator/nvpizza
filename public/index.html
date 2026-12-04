@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/hero-pizza.jpg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -356,7 +356,8 @@
 <div class="toasts" id="toasts"></div>
 <canvas class="confetti" id="confetti"></canvas>
 
-<script src="js/puzzle.js"></script>
-<script src="js/app.js"></script>
+<script>setTimeout(function () { var p = document.getElementById("preloader"); if (p) p.className += " done"; }, 4000);</script>
+<script src="js/puzzle.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

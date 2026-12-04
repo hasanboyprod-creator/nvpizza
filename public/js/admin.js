@@ -5,7 +5,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/ /g, " ") + " so'm";
   const short = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(".0", "") + " mln" : n >= 1e3 ? Math.round(n / 1e3) + " ming" : String(n);
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const phone = d => `+998 ${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5, 7)} ${d.slice(7)}`;
   const dt = s => s.slice(0, 16).replace("T", " ");
 
@@ -43,7 +43,7 @@
         g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + i * .15 + .3);
         o.start(ctx.currentTime + i * .15); o.stop(ctx.currentTime + i * .15 + .3);
       });
-    } catch { }
+    } catch (_e) { }
   }
 
   /* ---------- auth ---------- */

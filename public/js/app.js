@@ -6,13 +6,13 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/ /g, " ") + " so'm";
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const IMG = f => "img/" + f;
   // Safari maxfiy rejimi va to'lgan xotira localStorage'da xato beradi — ilova to'xtab qolmasin
   const store = {
-    get(k, def) { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch { return def; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } },
-    del(k) { try { localStorage.removeItem(k); } catch { } },
+    get(k, def) { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (_e) { return def; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_e) { } },
+    del(k) { try { localStorage.removeItem(k); } catch (_e) { } },
   };
   const isMobile = () => matchMedia("(max-width: 900px)").matches;
 
@@ -20,7 +20,7 @@
     menu: null,
     cart: (() => { const c = store.get("pz_cart", []); return Array.isArray(c) ? c.filter(i => i && i.id && i.qty > 0) : []; })(),
     user: null,
-    phone: (() => { const p = String(store.get("pz_phone", "") ?? ""); return /^\d{9}$/.test(p) ? p : ""; })(),
+    phone: (() => { const p = String(store.get("pz_phone", "") || ""); return /^\d{9}$/.test(p) ? p : ""; })(),
     serverOffset: 0,
     promo: "",
     usePuzzle: false,
@@ -34,7 +34,7 @@
       res = await fetch("/api/" + path, body ? {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
       } : { cache: "no-store" });
-    } catch {
+    } catch (_e) {
       throw new Error("Internet aloqasi yo'q. Qayta urinib ko'ring");
     }
     const data = await res.json().catch(() => ({}));
@@ -85,7 +85,7 @@
     if (openStack.includes(el)) return;
     openStack.push(el);
     el.classList.add("open"); $("#overlay").classList.add("open"); document.body.classList.add("lock");
-    if (!historyPushed) { try { history.pushState({ nvModal: true }, ""); historyPushed = true; } catch { } }
+    if (!historyPushed) { try { history.pushState({ nvModal: true }, ""); historyPushed = true; } catch (_e) { } }
   }
   function realClose(el) {
     el.classList.remove("open");
@@ -107,7 +107,7 @@
     historyPushed = false;
     const top = openStack[openStack.length - 1];
     if (top) realClose(top);
-    if (openStack.length) { try { history.pushState({ nvModal: true }, ""); historyPushed = true; } catch { } }
+    if (openStack.length) { try { history.pushState({ nvModal: true }, ""); historyPushed = true; } catch (_e) { } }
   });
   const goMenu = () => setTimeout(() => $("#menu").scrollIntoView({ behavior: "smooth" }), 60);
   $("#overlay").addEventListener("click", () => close());
@@ -181,6 +181,7 @@
       window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - (isMobile() ? 136 : 170), behavior: "smooth" });
     });
     // active tab on scroll
+    if (!("IntersectionObserver" in window) || typeof IntersectionObserver !== "function") return;
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (en.isIntersecting) {
@@ -209,7 +210,7 @@
           const show = !q || (p.name + " " + p.desc).toLowerCase().includes(q);
           c.style.display = show ? "" : "none"; vis += show;
         });
-        block.style.display = vis ? "" : "none"; any ||= vis > 0;
+        block.style.display = vis ? "" : "none"; if (vis > 0) any = true;
       });
       $("#emptySearch").style.display = any ? "none" : "block";
     });
@@ -222,7 +223,7 @@
       (p.old ? `<span class="chip sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : "");
     const price = isPizza ? `<div class="price"><small>dan </small>${fmt(minPrice(p))}</div>`
       : `<div class="price">${p.old ? `<s>${fmt(p.old)}</s>` : ""}${fmt(p.price)}</div>`;
-    return `<article class="card ${isPizza ? "is-pizza" : ""}" data-id="${p.id}" data-reveal style="transition-delay:${(i % 4) * .07}s">
+    return `<article class="card ${isPizza ? "is-pizza" : ""}" data-id="${p.id}" style="animation-delay:${(i % 4) * .07}s">
       <div class="tags">${tags}</div>
       <div class="media"><img src="${IMG(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
       <div class="body"><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p>
@@ -358,7 +359,7 @@
     if (!state.cart.length) return null;
     try {
       const q = await api("quote", {
-        items: state.cart, phone: state.user?.phone || "", promo: state.promo, usePuzzle: state.usePuzzle, ...extra,
+        items: state.cart, phone: (state.user && state.user.phone) || "", promo: state.promo, usePuzzle: state.usePuzzle, ...extra,
       });
       state.lastQuote = q; return q;
     } catch (e) {
@@ -433,7 +434,7 @@
   async function loadUser() {
     if (!state.phone) return renderUser();
     try { state.user = (await api("user?phone=" + state.phone)).user; }
-    catch { state.user = null; }
+    catch (_e) { state.user = null; }
     renderUser();
   }
   function setUser(u) {
@@ -678,9 +679,17 @@
   }
 
   /* ---------------- effects ---------------- */
+  // Animatsiya faqat bezak: brauzer qo'llamasa yoki xato bo'lsa ham hamma narsa ko'rinadi
   function reveal() {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-    $$("[data-reveal]").forEach(el => io.observe(el));
+    const els = $$("[data-reveal]");
+    const showAll = () => els.forEach(el => el.classList.add("in"));
+    if (!("IntersectionObserver" in window)) return showAll();
+    try {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .05 });
+      document.documentElement.classList.add("js-reveal");
+      els.forEach(el => io.observe(el));
+      setTimeout(() => els.forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 1.5) el.classList.add("in"); }), 1500);
+    } catch (_e) { showAll(); }
   }
   function counters() {
     $$("[data-count]").forEach(el => {
@@ -743,24 +752,30 @@
   async function init() {
     $$("[data-phone]").forEach(bindPhone);
     headerScroll(); heroParallax(); initFeedback();
-    try {
-      state.menu = await api("menu");
-      state.serverOffset = new Date(state.menu.serverDate) - Date.now();
-    } catch (e) {
-      toast("Server bilan aloqa yo'q. python3 server.py ni ishga tushiring", { err: true });
+    for (let attempt = 0; attempt < 3 && !state.menu; attempt++) {
+      try { state.menu = await api("menu"); }
+      catch (_e) { await new Promise(r => setTimeout(r, 1200 * (attempt + 1))); }
+    }
+    if (!state.menu) {
       $("#preloader").classList.add("done");
+      $("#menuBody").innerHTML = `<div style="text-align:center;padding:40px 10px;color:var(--muted)">
+        <p style="margin-bottom:18px">Menyuni yuklab bo'lmadi. Internet aloqasini tekshiring.</p>
+        <button class="btn btn-primary" onclick="location.reload()">Qayta yuklash</button></div>`;
       return;
     }
+    state.serverOffset = new Date(state.menu.serverDate) - Date.now() || 0;
     // drop cart items that no longer exist
     state.cart = state.cart.filter(i => state.menu.products.some(p => p.id === i.id));
-    renderStatic(); renderMenu(); renderSeven(); renderCartBadge();
-    if (!state.menu.clic) $("#clickOpt").remove();
-    await loadUser();
-    handlePaymentReturn();
-    if (state.user) $("#fbForm").name.value = state.user.name, $("#fbForm").phone.setPhone(state.user.phone);
-    reveal();
-    setTimeout(() => { $("#preloader").classList.add("done"); counters(); }, 500);
+    // har bir bosqich alohida: bittasidagi xato qolganlarini (va mahsulotlarni) to'xtatmasin
+    const step = (name, fn) => { try { return fn(); } catch (e) { console.error("[NVPizza] " + name, e); } };
+    step("static", renderStatic); step("menu", renderMenu); step("seven", renderSeven); step("cart", renderCartBadge);
+    step("clic", () => { if (!state.menu.clic && $("#clickOpt")) $("#clickOpt").remove(); });
+    step("reveal", reveal);
+    setTimeout(() => { $("#preloader").classList.add("done"); step("counters", counters); }, 500);
+    try { await loadUser(); } catch (e) { console.error(e); }
+    step("payment", handlePaymentReturn);
+    step("feedback", () => { if (state.user) { $("#fbForm").name.value = state.user.name; $("#fbForm").phone.setPhone(state.user.phone); } });
     addEventListener("resize", () => moveTabPill($("#tabs button.active")));
   }
-  init();
+  init().catch(e => { console.error(e); $("#preloader").classList.add("done"); });
 })();
