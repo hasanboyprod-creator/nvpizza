@@ -1,0 +1,1 @@
+# NVPizza qo'shimcha kutubxona talab qilmaydi (faqat Python standart kutubxonasi).

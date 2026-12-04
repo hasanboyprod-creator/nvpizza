@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NVPizza">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta property="og:title" content="NVPizza — o'tin pechidagi issiq pizza">
+  <meta property="og:description" content="Har oyning 7-sanasida 1+1, kupon-pazl va butun O'zbekiston bo'ylab yetkazib berish.">
+  <meta property="og:image" content="img/hero-pizza.jpg">
+  <title>NVPizza — O'tin pechidagi issiq pizza | Butun O'zbekiston bo'ylab yetkazib berish</title>
+  <meta name="description" content="NVPizza — o'tin pechida pishgan premium pizzalar. Har oyning 7-sanasida 1+1, kupon-pazl, butun O'zbekiston bo'ylab yetkazib berish.">
+  <meta name="theme-color" content="#0d0907">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5a1f'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23ffbe3b'/%3E%3Ccircle cx='24' cy='26' r='5' fill='%23c92a2a'/%3E%3Ccircle cx='40' cy='30' r='5' fill='%23c92a2a'/%3E%3Ccircle cx='30' cy='42' r='5' fill='%23c92a2a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero-pizza.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SVG sprites -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-5-4-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1-6 1z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c8 0 14-6 14-15C10 4 5 9 5 15v4zM5 19l7-7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ff5a1f"/><circle cx="32" cy="32" r="24" fill="#ffbe3b"/><path d="M32 32L32 8A24 24 0 0 1 52.8 20Z" fill="#0d0907"/><circle cx="24" cy="28" r="4.5" fill="#c92a2a"/><circle cx="38" cy="38" r="4.5" fill="#c92a2a"/><circle cx="25" cy="43" r="4" fill="#c92a2a"/><circle cx="43" cy="26" r="2.4" fill="#2f8f3a"/></symbol>
+</svg>
+
+<div class="preloader" id="preloader">
+  <div>
+    <svg class="pl-logo"><use href="#logo"/></svg>
+    <p>pech qizimoqda…</p>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="#top" class="logo"><svg><use href="#logo"/></svg><span>NV<b>Pizza</b></span></a>
+    <nav class="nav">
+      <a href="#menu">Menyu</a>
+      <a href="#promo">Aksiyalar</a>
+      <a href="#puzzle">Kupon-pazl</a>
+      <a href="#delivery">Yetkazish</a>
+      <a href="#feedback">Fikr bildirish</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="profileBtn" aria-label="Profil">
+        <svg><use href="#i-user"/></svg><span class="lbl" id="profileLbl">Kirish</span>
+        <span class="badge" id="pieceBadge">0</span>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Savat">
+        <svg><use href="#i-cart"/></svg><span class="lbl">Savat</span>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg"><div class="grid-lines"></div><div class="glow g1"></div><div class="glow g2"></div></div>
+  <div class="container">
+    <div>
+      <span class="eyebrow">O'tin pechida · 400°C</span>
+      <h1>
+        <span class="line"><span>Issiq.</span></span>
+        <span class="line"><span><em>Cho'ziluvchan.</em></span></span>
+        <span class="line"><span>Betakror.</span></span>
+      </h1>
+      <p class="lead">Italiya xamiri 48 soat yetiltiriladi, haqiqiy mozzarella va yangi masalliqlar — 90 soniyada o'tin pechida pishadi va eshigingizgacha issiq yetib boradi.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">Buyurtma berish <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <a href="#promo" class="btn btn-ghost">Aksiyalarni ko'rish</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="35">0</b><span>daqiqada yetkazish</span></div>
+        <div><b data-count="14">0</b><span>hudud bo'ylab</span></div>
+        <div><b data-count="4.9" data-dec="1">0</b><span>mijozlar bahosi</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <div class="hero-plate"></div>
+      <div class="hero-pizza"><img src="img/hero-pizza.jpg" alt="Issiq pizza"></div>
+      <svg class="steam" viewBox="0 0 200 160"><path d="M60 150c-20-30 20-50 0-80s20-50 0-70"/><path d="M100 150c-20-30 20-50 0-80s20-50 0-70"/><path d="M140 150c-20-30 20-50 0-80s20-50 0-70"/></svg>
+      <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span>
+      <span class="tomato t1"></span><span class="tomato t2"></span>
+      <div class="price-seal"><div><small>dan</small><b>49 000</b><small>so'm</small></div></div>
+      <div class="orbit o1"><img src="img/cola.jpg" alt=""><div>Muzdek Cola<small>9 000 so'm</small></div></div>
+      <div class="orbit o2"><img src="img/fries.jpg" alt=""><div>Qarsildoq fri<small>18 000 so'm</small></div></div>
+      <div class="orbit o3"><img src="img/mayo.jpg" alt=""><div>Souslar<small>4 000 so'mdan</small></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</section>
+
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ================= 7-SANA ================= -->
+<section class="section" id="promo">
+  <div class="container">
+    <div class="mega-promo" data-reveal="zoom">
+      <div class="big7">7</div>
+      <div style="position:relative;z-index:2">
+        <span class="eyebrow" id="sevenEyebrow">Har oyning 7-sanasi</span>
+        <h3>1 + 1 <em>o'rta</em> pizzaga</h3>
+        <p>Har oyning 7-kuni istalgan ikkita o'rta (30 sm) pizzani savatga qo'shing — arzonrog'i <b>mutlaqo bepul</b>. Chegirma savatda avtomatik hisoblanadi.</p>
+        <div id="sevenState"></div>
+        <a href="#menu" class="btn btn-primary">Pizza tanlash</a>
+      </div>
+      <div class="pizzas">
+        <img src="img/pepperoni.jpg" alt="Pepperoni">
+        <img src="img/four-cheese.jpg" alt="To'rt pishloq">
+        <div class="plus">+</div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:90px" data-reveal>
+      <div>
+        <span class="eyebrow">Bonuslar va chegirmalar</span>
+        <h2 class="h2">Har bir buyurtma — <em>sovg'a</em></h2>
+      </div>
+      <p class="lead">Promokod: <b style="color:var(--cheese)">SALOM10</b> — 10% chegirma. Birinchi buyurtmaga esa avtomatik 15%.</p>
+    </div>
+    <div class="promo-grid" id="promoGrid"></div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="section" id="menu" style="padding-top:40px">
+  <div class="container section-head" data-reveal>
+    <div>
+      <span class="eyebrow">Menyu</span>
+      <h2 class="h2">Bugun nima <em>yeymiz?</em></h2>
+    </div>
+    <p class="lead">Pizzalar uch o'lchamda: kichik 25 sm, o'rta 30 sm, katta 35 sm. Ichimliklar, fri va souslar bilan to'ldiring.</p>
+  </div>
+  <div class="menu-bar">
+    <div class="container">
+      <div class="tabs" id="tabs"><span class="pill"></span></div>
+      <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Pizza, cola, fri qidirish…"></label>
+    </div>
+  </div>
+  <div class="container" id="menuBody"></div>
+  <div class="container empty-search" id="emptySearch">Hech narsa topilmadi 🍕</div>
+</section>
+
+<!-- ================= PUZZLE ================= -->
+<section class="section" id="puzzle" style="background:var(--bg-2)">
+  <div class="container puzzle-wrap">
+    <div class="puzzle-board" data-reveal="left">
+      <div id="puzzleSvg"></div>
+      <div class="puzzle-meta">
+        <div class="progress"><i id="puzzleProgress"></i></div>
+        <div class="puzzle-count"><span id="puzzleCount">0</span><small>/6</small></div>
+      </div>
+    </div>
+    <div data-reveal="right">
+      <span class="eyebrow">Kupon-pazl</span>
+      <h2 class="h2" style="margin-top:14px">Pazlni yig'ing — <em>pizza bizdan!</em></h2>
+      <div class="steps">
+        <div class="step"><b>1</b><div><h5>Telefon raqam bilan kiring</h5><p>Kuponlaringiz raqamingizga bog'lanadi va hech qachon yo'qolmaydi.</p></div></div>
+        <div class="step"><b>2</b><div><h5>Har bir buyurtma = 1 bo'lak</h5><p>Har bir rasmiylashtirilgan buyurtma uchun pazlga bitta bo'lak qo'shiladi.</p></div></div>
+        <div class="step"><b>3</b><div><h5>6 bo'lak = bepul o'rta pizza</h5><p>Pazl to'lganda, buyurtma berishda «Bepul pizza» tugmasini yoqing.</p></div></div>
+      </div>
+      <button class="btn btn-primary" id="puzzleCta">Kirish va yig'ishni boshlash</button>
+      <div class="reward-ready" id="rewardReady">🎉 Tabriklaymiz! Pazl to'ldi — keyingi buyurtmada o'rta pizza bepul.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DELIVERY ================= -->
+<section class="section" id="delivery">
+  <div class="container delivery">
+    <div data-reveal="left">
+      <span class="eyebrow">Butun O'zbekiston bo'ylab</span>
+      <h2 class="h2" style="margin:14px 0 18px">Qayerda bo'lsangiz ham — <em>issiq</em> yetkazamiz</h2>
+      <p class="lead">Termo-sumkalarimiz pizzani 70°C da saqlaydi. 150 000 so'mdan yuqori buyurtmalarda yetkazib berish bepul.</p>
+      <div class="regions" id="regionsList"></div>
+    </div>
+    <div class="features" data-reveal="right">
+      <div class="feature"><div class="ico"><svg><use href="#i-clock"/></svg></div><h5>30–45 daqiqa</h5><p>Toshkent bo'ylab o'rtacha yetkazish vaqti</p></div>
+      <div class="feature"><div class="ico"><svg><use href="#i-fire"/></svg></div><h5>O'tin pechi</h5><p>400°C da 90 soniyada pishadi</p></div>
+      <div class="feature"><div class="ico"><svg><use href="#i-leaf"/></svg></div><h5>Yangi masalliqlar</h5><p>Har kuni ertalab yetkazib beriladi</p></div>
+      <div class="feature"><div class="ico"><svg><use href="#i-truck"/></svg></div><h5>14 hudud</h5><p>Viloyat markazlariga tez yetkazish</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEEDBACK ================= -->
+<section class="section" id="feedback" style="background:var(--bg-2)">
+  <div class="container fb-wrap">
+    <div data-reveal="left">
+      <span class="eyebrow">Fikringiz muhim</span>
+      <h2 class="h2" style="margin:14px 0 18px">Maqtov yoki <em>shikoyat?</em></h2>
+      <p class="lead">Har bir xabar to'g'ridan-to'g'ri rahbariyatga yetib boradi. Shikoyatlarga 15 daqiqa ichida javob beramiz.</p>
+      <div class="oven-photo" style="margin-top:36px;aspect-ratio:16/10">
+        <img src="img/oven.jpg" alt="O'tin pechi">
+        <div class="cap"><b>400°C</b><span>Har bir pizza — qo'lda yasaladi</span></div>
+      </div>
+    </div>
+    <form class="fb-card" id="fbForm" data-reveal="right" novalidate>
+      <div class="seg" id="fbSeg" data-v="0"><span class="pill"></span><button type="button" class="active" data-t="praise">😍 Maqtov</button><button type="button" data-t="complaint">😡 Shikoyat</button></div>
+      <div class="opt-label">Bahoingiz</div>
+      <div class="stars" id="stars"></div>
+      <div class="row2">
+        <div class="field"><label>Ismingiz</label><input class="input" name="name" placeholder="Ism" maxlength="40"></div>
+        <div class="field"><label>Buyurtma raqami (ixtiyoriy)</label><input class="input" name="orderId" placeholder="#1001" maxlength="10"></div>
+      </div>
+      <div class="field">
+        <label>Telefon raqam</label>
+        <div class="phone-input"><span class="prefix"><i></i>+998</span><input class="input" name="phone" data-phone type="tel" inputmode="numeric" placeholder="90 123 45 67" autocomplete="tel-national"><span class="ok"><svg><use href="#i-check"/></svg></span></div>
+      </div>
+      <div class="field"><label>Xabar</label><textarea class="textarea" name="text" placeholder="Nima yoqdi yoki nima yoqmadi?" maxlength="1000"></textarea></div>
+      <button class="btn btn-primary btn-block" type="submit">Yuborish</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>
+      <a href="#top" class="logo"><svg><use href="#logo"/></svg><span>NV<b>Pizza</b></span></a>
+      <p style="color:var(--muted);margin-top:16px;max-width:320px;font-size:14px">O'tin pechida pishgan premium pizzalar. Butun O'zbekiston bo'ylab har kuni 10:00 dan 03:00 gacha.</p>
+    </div>
+    <div><h6>Menyu</h6><ul><li><a href="#menu">Pizzalar</a></li><li><a href="#menu">Kombo</a></li><li><a href="#menu">Ichimliklar</a></li><li><a href="#menu">Souslar</a></li></ul></div>
+    <div><h6>Mijozlarga</h6><ul><li><a href="#promo">Aksiyalar</a></li><li><a href="#puzzle">Kupon-pazl</a></li><li><a href="#delivery">Yetkazib berish</a></li><li><a href="#feedback">Fikr bildirish</a></li></ul></div>
+    <div><h6>Aloqa</h6><ul><li>+998 71 200 00 00</li><li>Har kuni 10:00 – 03:00</li><li>Toshkent, O'zbekiston</li></ul></div>
+    <div class="copy"><span>© <span id="year"></span> NVPizza — barcha huquqlar himoyalangan</span><span>Mazali bo'lsin! 🍕</span></div>
+  </div>
+  <div class="big-word">NVPizza</div>
+</footer>
+
+<div class="mobile-cart" id="mobileCart"><button class="btn btn-primary" id="mobileCartBtn"><span>Savat · <b id="mobileCartCount">0</b></span><b id="mobileCartSum">0 so'm</b></button></div>
+
+<!-- ================= OVERLAYS ================= -->
+<div class="overlay" id="overlay"></div>
+
+<!-- product modal -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true">
+  <button class="modal-close" data-close><svg><use href="#i-x"/></svg></button>
+  <div class="pm">
+    <div class="pm-visual" id="pmVisual"><div class="board"></div><img id="pmImg" src="" alt=""><div class="size-cm" id="pmCm"></div></div>
+    <div class="pm-info">
+      <div id="pmTags" style="display:flex;gap:6px;margin-bottom:14px"></div>
+      <h3 id="pmName"></h3>
+      <p class="desc" id="pmDesc"></p>
+      <div id="pmOptions">
+        <div class="opt-label"><span>O'lcham</span><span id="pmSevenNote" style="color:var(--cheese);letter-spacing:0;text-transform:none"></span></div>
+        <div class="sizes" id="pmSizes"><span class="pill"></span></div>
+        <div class="opt-label">Xamir</div>
+        <div class="crusts" id="pmCrust" data-v="0"><span class="pill"></span><button class="active" data-c="classic">An'anaviy</button><button data-c="thin">Yupqa</button></div>
+      </div>
+      <div class="pm-buy">
+        <div class="qty"><button data-q="-1">−</button><span id="pmQty">1</span><button data-q="1">+</button></div>
+        <button class="btn btn-primary" id="pmAdd">Savatga · <span class="price-anim" id="pmPrice"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- cart drawer -->
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3>Savat</h3><button class="modal-close" data-close><svg><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- login modal -->
+<div class="modal sm" id="loginModal">
+  <button class="modal-close" data-close><svg><use href="#i-x"/></svg></button>
+  <form class="modal-pad" id="loginForm" novalidate>
+    <h3>Xush kelibsiz!</h3>
+    <p class="sub">Telefon raqamingiz bilan kiring — kupon-pazl bo'laklari shu raqamga yig'iladi.</p>
+    <div class="field"><label>Ismingiz</label><input class="input" name="name" placeholder="Masalan: Aziz" maxlength="40" autocomplete="given-name"></div>
+    <div class="field">
+      <label>Telefon raqam (9 ta raqam)</label>
+      <div class="phone-input"><span class="prefix"><i></i>+998</span><input class="input" name="phone" data-phone type="tel" inputmode="numeric" placeholder="90 123 45 67" autocomplete="tel-national"><span class="ok"><svg><use href="#i-check"/></svg></span></div>
+      <span class="hint" data-hint>Operator kodi bilan 9 ta raqam kiriting</span>
+    </div>
+    <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px">Kirish</button>
+  </form>
+</div>
+
+<!-- profile modal -->
+<div class="modal md" id="profileModal">
+  <button class="modal-close" data-close><svg><use href="#i-x"/></svg></button>
+  <div class="modal-pad" id="profileBody"></div>
+</div>
+
+<!-- checkout modal -->
+<div class="modal" id="checkoutModal">
+  <button class="modal-close" data-close><svg><use href="#i-x"/></svg></button>
+  <div class="co">
+    <form class="co-form" id="coForm" novalidate>
+      <h3>Rasmiylashtirish</h3>
+      <p class="sub">Butun O'zbekiston bo'ylab yetkazib beramiz</p>
+      <div class="row2">
+        <div class="field"><label>Ismingiz</label><input class="input" name="name" placeholder="Ism" maxlength="40"></div>
+        <div class="field">
+          <label>Telefon raqam</label>
+          <div class="phone-input"><span class="prefix"><i></i>+998</span><input class="input" name="phone" data-phone type="tel" inputmode="numeric" placeholder="90 123 45 67"><span class="ok"><svg><use href="#i-check"/></svg></span></div>
+        </div>
+      </div>
+      <div class="field"><label>Hudud</label><select class="select" name="region" id="coRegion"></select></div>
+      <div class="field"><label>Manzil (shahar/tuman, ko'cha, uy, xonadon)</label><input class="input" name="address" placeholder="Masalan: Chilonzor tumani, Bunyodkor ko'chasi 12, 45-xonadon" maxlength="200"></div>
+      <div class="field"><label>Mo'ljal (ixtiyoriy)</label><input class="input" name="landmark" placeholder="Masalan: Korzinka yonida" maxlength="120"></div>
+      <div class="field"><label>To'lov usuli</label>
+        <div class="pay-opts">
+          <label><input type="radio" name="payment" value="cash" checked><span>Naqd</span></label>
+          <label><input type="radio" name="payment" value="card"><span>Karta</span></label>
+          <label id="clickOpt"><input type="radio" name="payment" value="click"><span>Click · onlayn</span></label>
+        </div>
+      </div>
+      <div class="field"><label>Izoh (ixtiyoriy)</label><textarea class="textarea" name="comment" style="min-height:80px" placeholder="Domofon kodi, qo'ng'iroq qilmang va h.k." maxlength="300"></textarea></div>
+    </form>
+    <div class="co-sum">
+      <h4>Buyurtmangiz</h4>
+      <div class="co-items" id="coItems"></div>
+      <div id="coPuzzle"></div>
+      <div class="field"><label>Promokod</label><div class="promo-in"><input class="input" id="coPromo" placeholder="SALOM10" maxlength="20"><button type="button" class="btn btn-ghost" id="coPromoBtn">OK</button></div></div>
+      <div class="eta" id="coEta"><svg><use href="#i-clock"/></svg><span></span></div>
+      <div class="totals" id="coTotals"></div>
+      <button class="btn btn-primary btn-block" id="coSubmit">Buyurtma berish</button>
+      <p class="hint" style="text-align:center;margin-top:12px">Operatorimiz 2 daqiqa ichida qo'ng'iroq qiladi</p>
+    </div>
+  </div>
+</div>
+
+<!-- success modal -->
+<div class="modal sm" id="successModal">
+  <button class="modal-close" data-close><svg><use href="#i-x"/></svg></button>
+  <div class="success" id="successBody"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<canvas class="confetti" id="confetti"></canvas>
+
+<script src="js/puzzle.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
